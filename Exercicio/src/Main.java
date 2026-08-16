@@ -4,25 +4,40 @@ import java.util.Scanner;
 public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
-        System.out.println("Insira o número de matrículas n: ");
+        System.out.println("Insira o número de elementos do vetor X: ");
         int n = entrada.nextInt();
-        int []progModular = new int[n];
-        int []calculo = new int[n];
-        System.out.println("Insira as "+n+" matrículas de Programação Modular: ");
-        for(int i = 0; i<n; i++){
-            progModular[i] = entrada.nextInt();
+        int []vetorX = new int[n];
+        System.out.println("Insira os elementos do vetor X: ");
+        for(int i = 0; i<vetorX.length; i++){
+            vetorX[i] = entrada.nextInt();
         }
-        System.out.println("Insira as "+n+" matrículas de Cálculo: ");
-        for(int i = 0; i<n; i++){
-            calculo[i] = entrada.nextInt();
+        System.out.println("Insira o número de elementos do vetor Y: ");
+        int m = entrada.nextInt();
+        int []vetorY = new int[m];
+        System.out.println("Insira os elementos do vetor Y: ");
+        for(int i = 0; i<vetorY.length; i++){
+            vetorY[i] = entrada.nextInt();
         }
-
-        for(int i = 0; i<n; i++){
-            for(int j = 0; j<n; j++){
-                if(progModular[i] == calculo[j]){
-                    System.out.println("Matrícula " + progModular[i] + " nas duas matérias.");
+        int []vetorZ = new int[n+m];
+        int indiceZ = 0;
+        for(int i=0; i<n; i++){
+            boolean existe = false;
+            for(int j=0; j<m; j++){
+                if(vetorX[i]==vetorY[j]) {
+                    existe = true;
                 }
             }
+            if (existe == false){
+                vetorZ[indiceZ] = vetorX[i];
+                indiceZ++;
+            }
+        }
+        for(int i = 0; i<m; i++){
+            vetorZ[indiceZ] = vetorY[i];
+            indiceZ++;
+        }
+        for(int i = 0; i<indiceZ; i++){
+            System.out.println(vetorZ[i]);
         }
     }
 }
