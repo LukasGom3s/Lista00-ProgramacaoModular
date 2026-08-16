@@ -3,42 +3,26 @@
 import java.util.Scanner;
 public class Main {
     static void main() {
-        System.out.println("Insira os 3 valores para o vetor: ");
         Scanner entrada = new Scanner(System.in);
-
-        // Preenchendo o vetor!
-        int []vetor = new int[3];
-        for(int i =0; i<3; i++) {
-            vetor[i] = entrada.nextInt();
+        System.out.println("Insira o número de matrículas n: ");
+        int n = entrada.nextInt();
+        int []progModular = new int[n];
+        int []calculo = new int[n];
+        System.out.println("Insira as "+n+" matrículas de Programação Modular: ");
+        for(int i = 0; i<n; i++){
+            progModular[i] = entrada.nextInt();
+        }
+        System.out.println("Insira as "+n+" matrículas de Cálculo: ");
+        for(int i = 0; i<n; i++){
+            calculo[i] = entrada.nextInt();
         }
 
-        // Achando o maior e menor
-        int maior = vetor[0];
-        int menor = vetor[0];
-        for(int i=0; i<vetor.length; i++){
-            if(vetor[i]>maior){
-                maior = vetor[i];
+        for(int i = 0; i<n; i++){
+            for(int j = 0; j<n; j++){
+                if(progModular[i] == calculo[j]){
+                    System.out.println("Matrícula " + progModular[i] + " nas duas matérias.");
+                }
             }
-            if(vetor[i]<menor){
-                menor = vetor[i];
-            }
-        }
-        System.out.println("O menor número é: " + menor);
-        System.out.println("O maior numéro é: " + maior);
-
-        // X está no intervalo entre Y e Z ou não.
-        if(vetor[0]>vetor[1] && vetor[0]<vetor[2]){
-            System.out.println("X está no intervalo entre Y e Z.");
-        }else{
-            System.out.println("X não está no intervalo entre Y e Z.");
-        }
-
-        // X é divisível por Y ou Z?
-        if(vetor[0]%vetor[1] == 0){
-            System.out.println("X é divisível por Y!");
-        }
-        if(vetor[0]%vetor[2] == 0) {
-            System.out.println("X é divisível por Z!");
         }
     }
 }
