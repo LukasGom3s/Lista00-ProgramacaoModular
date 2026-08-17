@@ -4,33 +4,27 @@ import java.util.Scanner;
 public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
-        String []gabarito = new String[8];
-        int []notasAlunos = new int[10];
-        int []alunos = new int[10];
-        System.out.println("Insira o gabarito de 8 questões com cada alternativa de cada vez: ");
-        for(int i = 0; i<8; i++){
-            gabarito[i] = entrada.nextLine();
+        String []meses = {"Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"};
+        int []temperaturas = new int[12];
+        for(int i = 0; i<12; i++){
+            System.out.println("Insira a temperatura média do mês de " + meses[i] + ":");
+            temperaturas[i] = entrada.nextInt();
         }
-        for(int i = 0; i<10; i++){
-            System.out.println("Insira o número do aluno: ");
-            alunos[i] = entrada.nextInt();
-            entrada.nextLine();
-            int acertos = 0;
-            System.out.println("Insira as respostas do aluno uma a uma: ");
-            for(int j = 0; j<8; j++){
-                String resposta = entrada.nextLine();
-                if(resposta.equals(gabarito[j]))
-                    acertos++;
+        int maiorTemp = temperaturas[0];
+        int mesMaiorTemp = 0;
+        int menorTemp = temperaturas[0];
+        int mesMenorTemp = 0;
+        for(int i = 0; i<12; i++){
+            if(temperaturas[i]>maiorTemp) {
+                maiorTemp = temperaturas[i];
+                mesMaiorTemp = i;
             }
-            notasAlunos[i] = acertos;
+            if(temperaturas[i]<menorTemp) {
+                menorTemp = temperaturas[i];
+                mesMenorTemp = i;
+            }
         }
-
-        int aprovados = 0;
-        for(int i = 0; i<10; i++){
-            if(notasAlunos[i]>=6)
-                aprovados++;
-            System.out.println("Aluno "+ alunos[i] +" - "+notasAlunos[i]+ " Acertos.");
-        }
-        System.out.println("Porcentagem de aprovação: " + aprovados*10+"%");
+        System.out.println("A maior temperatura foi do mês de "+meses[mesMaiorTemp]+" com "+maiorTemp+"ºGraus.");
+        System.out.println("A menor temperatura foi do mês de "+meses[mesMenorTemp]+" com "+menorTemp+"ºGraus.");
     }
 }
