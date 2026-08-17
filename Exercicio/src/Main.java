@@ -4,40 +4,46 @@ import java.util.Scanner;
 public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
-        System.out.println("Insira o número de elementos do vetor X: ");
-        int n = entrada.nextInt();
-        int []vetorX = new int[n];
-        System.out.println("Insira os elementos do vetor X: ");
-        for(int i = 0; i<vetorX.length; i++){
-            vetorX[i] = entrada.nextInt();
+        String []genero = new String[100];
+        String []corOlhos = new String[100];
+        String []corCabelos = new String[100];
+        int []idades = new int[100];
+
+        int habitantes = 0;
+        int indiceDados = 0;
+        System.out.println("Insira a idade do habitante: ");
+        int idade = entrada.nextInt();
+        entrada.nextLine();
+        while(idade != -1){
+            idades[indiceDados] = idade;
+            System.out.println("Insira o gênero do habitante (feminino/masculino): ");
+            genero[indiceDados] = entrada.nextLine();
+            System.out.println("Insira a cor do cabelo do habitante (loiro/castanho/preto): ");
+            corCabelos[indiceDados] = entrada.nextLine();
+            System.out.println("Insira a cor dos olhos do habitante (azul/verde/castanho): ");
+            corOlhos[indiceDados] = entrada.nextLine();
+            indiceDados++;
+            habitantes++;
+            System.out.println("Insira a idade do habitante: ");
+            idade = entrada.nextInt();
+            entrada.nextLine();
         }
-        System.out.println("Insira o número de elementos do vetor Y: ");
-        int m = entrada.nextInt();
-        int []vetorY = new int[m];
-        System.out.println("Insira os elementos do vetor Y: ");
-        for(int i = 0; i<vetorY.length; i++){
-            vetorY[i] = entrada.nextInt();
-        }
-        int []vetorZ = new int[n+m];
-        int indiceZ = 0;
-        for(int i=0; i<n; i++){
-            boolean existe = false;
-            for(int j=0; j<m; j++){
-                if(vetorX[i]==vetorY[j]) {
-                    existe = true;
-                }
+
+        int maiorIdade = idades[0];
+        int menorIdade = idades[1];
+        int individuosFiltro = 0;
+        for(int i =0; i<habitantes; i++){
+            if(idades[i]>maiorIdade)
+                maiorIdade = idades[i];
+            if(idades[i]<menorIdade){
+                menorIdade = idades[i];
             }
-            if (existe == false){
-                vetorZ[indiceZ] = vetorX[i];
-                indiceZ++;
+            if((genero[i].equals("feminino")) && (18<=idades[i]) && (idades[i]<=35) && (corCabelos[i].equals("loiro")) && (corOlhos[i].equals("verde"))){
+                individuosFiltro++;
             }
         }
-        for(int i = 0; i<m; i++){
-            vetorZ[indiceZ] = vetorY[i];
-            indiceZ++;
-        }
-        for(int i = 0; i<indiceZ; i++){
-            System.out.println(vetorZ[i]);
-        }
+        System.out.println("Maior idade: " + maiorIdade);
+        System.out.println("Menor idade: " + menorIdade);
+        System.out.println("Individuos filtro: " + individuosFiltro);
     }
 }
